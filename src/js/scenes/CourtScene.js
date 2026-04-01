@@ -86,6 +86,7 @@ class CourtScene extends Phaser.Scene {
         if (effects.prestige) window.GameData.prestige += effects.prestige;
 
         window.GameData.nextMonth();
+        window.GameApp.examSystem.advanceMonth();
         this.scene.get('HUDScene').updateHUD();
 
         const over = window.GameData.checkGameOver();
