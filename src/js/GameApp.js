@@ -7,14 +7,27 @@ class GameAppData {
         this.treasury = 500;
         this.publicSentiment = 50;
         this.militaryPower = 50;
-        this.prestige = 20; // 威信
+        this.prestige = 20;
         this.health = 100;
         this.year = 1;
         this.month = 1;
 
         this.haremAffection = {
-            queen: 30, // 皇后
-            consort: 10 // 贵妃
+            queen: 30,
+            consort: 10
+        };
+
+        this.examSystem = {
+            currentExamLevel: 0,
+            monthsUntilNextExam: 0,
+            reserveOfficials: [],
+            assignedOfficials: {
+                hubu: null,
+                bingbu: null,
+                gongbu: null
+            },
+            examHistory: [],
+            currentCandidates: []
         };
     }
 
