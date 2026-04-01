@@ -35,12 +35,13 @@ class MenuScene extends Phaser.Scene {
         // 功能按钮
         const buttons = [
             { label: '⚖  上朝理政', scene: 'CourtScene', color: 0x6b3a2a },
+            { label: '📜  开科取士', scene: 'ExamScene', color: 0x4a3a6b },
             { label: '🌸  游览后宫', scene: 'HaremScene', color: 0x7b2d5a },
             { label: '⚔  御驾亲征', scene: 'WarfareScene', color: 0x2d3a6b },
         ];
 
         buttons.forEach((btn, i) => {
-            const y = 260 + i * 75;
+            const y = 240 + i * 68;
             const bg = this.add.graphics();
             bg.fillStyle(btn.color, 0.9);
             bg.fillRoundedRect(180, y - 25, 280, 50, 10);
@@ -57,7 +58,7 @@ class MenuScene extends Phaser.Scene {
         });
 
         // 休养按钮
-        const restY = 510;
+        const restY = 530;
         const restBg = this.add.graphics();
         restBg.fillStyle(0x2d5a2d, 0.9);
         restBg.fillRoundedRect(180, restY - 25, 280, 50, 10);
@@ -81,6 +82,9 @@ class MenuScene extends Phaser.Scene {
 
     advanceMonth() {
         window.GameData.nextMonth();
+
+        // 官员属性加成
+        window.ExamSystem.applyMonthlyBonuses();
 
         // 月收入：基础+国库税收
         const income = 30 + Math.floor(window.GameData.militaryPower * 0.2);
