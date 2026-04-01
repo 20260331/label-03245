@@ -37,27 +37,28 @@ class MenuScene extends Phaser.Scene {
             { label: '⚖  上朝理政', scene: 'CourtScene', color: 0x6b3a2a },
             { label: '🌸  游览后宫', scene: 'HaremScene', color: 0x7b2d5a },
             { label: '⚔  御驾亲征', scene: 'WarfareScene', color: 0x2d3a6b },
+            { label: '📜  开科取士', scene: 'ExamScene', color: 0x3a5a6b },
         ];
 
         buttons.forEach((btn, i) => {
-            const y = 260 + i * 75;
+            const y = 240 + i * 65;
             const bg = this.add.graphics();
             bg.fillStyle(btn.color, 0.9);
-            bg.fillRoundedRect(180, y - 25, 280, 50, 10);
+            bg.fillRoundedRect(180, y - 22, 280, 44, 10);
 
             const label = this.add.text(320, y, btn.label, {
-                font: 'bold 22px Arial', fill: '#fff',
+                font: 'bold 20px Arial', fill: '#fff',
                 shadow: { offsetX: 1, offsetY: 1, color: '#000', blur: 3, fill: true }
             }).setOrigin(0.5);
 
-            bg.setInteractive(new Phaser.Geom.Rectangle(180, y - 25, 280, 50), Phaser.Geom.Rectangle.Contains);
-            bg.on('pointerover', () => { bg.clear(); bg.fillStyle(btn.color + 0x222222, 1); bg.fillRoundedRect(180, y - 25, 280, 50, 10); });
-            bg.on('pointerout', () => { bg.clear(); bg.fillStyle(btn.color, 0.9); bg.fillRoundedRect(180, y - 25, 280, 50, 10); });
+            bg.setInteractive(new Phaser.Geom.Rectangle(180, y - 22, 280, 44), Phaser.Geom.Rectangle.Contains);
+            bg.on('pointerover', () => { bg.clear(); bg.fillStyle(btn.color + 0x222222, 1); bg.fillRoundedRect(180, y - 22, 280, 44, 10); });
+            bg.on('pointerout', () => { bg.clear(); bg.fillStyle(btn.color, 0.9); bg.fillRoundedRect(180, y - 22, 280, 44, 10); });
             bg.on('pointerdown', () => { this.cameras.main.fade(300, 0, 0, 0, false, (cam, t) => { if (t === 1) this.scene.start(btn.scene); }); });
         });
 
         // 休养按钮
-        const restY = 510;
+        const restY = 515;
         const restBg = this.add.graphics();
         restBg.fillStyle(0x2d5a2d, 0.9);
         restBg.fillRoundedRect(180, restY - 25, 280, 50, 10);
@@ -81,6 +82,7 @@ class MenuScene extends Phaser.Scene {
 
     advanceMonth() {
         window.GameData.nextMonth();
+        window.GameApp.examSystem.advanceMonth();
 
         // 月收入：基础+国库税收
         const income = 30 + Math.floor(window.GameData.militaryPower * 0.2);

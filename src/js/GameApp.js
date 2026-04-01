@@ -7,16 +7,23 @@ class GameAppData {
         this.treasury = 500;
         this.publicSentiment = 50;
         this.militaryPower = 50;
-        this.prestige = 20; // 威信
+        this.prestige = 20;
         this.health = 100;
         this.year = 1;
         this.month = 1;
 
         this.haremAffection = {
-            queen: 30, // 皇后
-            consort: 10 // 贵妃
+            queen: 30,
+            consort: 10
         };
     }
+
+    getTreasury() { return this.treasury; }
+    getMilitaryPower() { return this.militaryPower; }
+    getPrestige() { return this.prestige; }
+    getPublicSentiment() { return this.publicSentiment; }
+    getYear() { return this.year; }
+    getMonth() { return this.month; }
 
     nextMonth() {
         this.month++;
@@ -34,5 +41,26 @@ class GameAppData {
     }
 }
 
-// 暴漏成为一个全局单例
+class GameApp {
+    constructor() {
+        this.gameData = new GameAppData();
+        this.examSystem = new ExamSystem();
+        this.scenes = {};
+    }
+
+    getScene(sceneKey) {
+        return this.scenes[sceneKey];
+    }
+
+    registerScene(sceneKey, sceneInstance) {
+        this.scenes[sceneKey] = sceneInstance;
+    }
+
+    reset() {
+        this.gameData.reset();
+        this.examSystem.reset();
+    }
+}
+
 window.GameData = new GameAppData();
+window.GameApp = new GameApp();

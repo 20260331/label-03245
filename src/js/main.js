@@ -11,7 +11,8 @@ const config = {
         CourtScene,
         HaremScene,
         WarfareScene,
-        GameOverScene
+        GameOverScene,
+        ExamScene
     ]
 };
 
